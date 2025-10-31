@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stock Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="auth-container" class="glass-card active">
+        <h2>AI Stock Predictor</h2>
+        <p>Please login or signup to continue</p>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <div class="auth-buttons">
+            <button id="login-btn">Login</button>
+            <button id="signup-btn">Sign Up</button>
+        </div>
+        <p id="auth-error" class="error"></p>
+    </div>
+
+    <div id="app-container" class="glass-card">
+        <header>
+            <h2>Dashboard</h2>
+            <div class="user-info">
+                <span id="user-email"></span>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </header>
+        
+        <div class="predictor-form">
+            <input type="text" id="ticker-input" placeholder="Enter Stock Ticker (e.g., AAPL, MSFT)">
+            <button id="predict-btn">Predict</button>
+        </div>
+
+        <div id="result-container" class="hidden">
+            <div id="loader" class="loader hidden"></div>
+            <div id="prediction-result">
+                </div>
+            <p id="app-error" class="error"></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

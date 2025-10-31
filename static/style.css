@@ -1,0 +1,166 @@
+/* Basic Setup */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #2980b9, #6DD5FA, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Glassmorphism Card Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    width: 400px;
+    transition: all 0.3s ease;
+}
+
+/* Animation: Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Auth Container Styling */
+#auth-container {
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+#auth-container.active { display: block; }
+#app-container { display: none; } /* Hide app by default */
+#app-container.active { 
+    display: block; 
+    animation: fadeIn 0.5s ease;
+}
+
+h2 {
+    color: #333;
+    margin-top: 0;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    font-family: 'Poppins', sans-serif;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+/* App Dashboard Styling */
+#app-container header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+#user-email {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+#logout-btn {
+    background-color: #e74c3c;
+}
+#logout-btn:hover {
+    background-color: #c0392b;
+}
+
+.predictor-form {
+    display: flex;
+    margin-top: 1.5rem;
+}
+#ticker-input {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+/* Result Area */
+#result-container {
+    margin-top: 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+#prediction-result {
+    text-align: center;
+}
+
+.stock-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+}
+.price-info {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+.prediction {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+.trend-up {
+    color: #2ecc71;
+}
+.trend-down {
+    color: #e74c3c;
+}
+
+/* Loader Animation */
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Utility Classes */
+.hidden { display: none !important; }
+.error {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
